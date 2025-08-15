@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -23,10 +22,11 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "../theme-toggle";
-import { SheetClose } from "../ui/sheet";
+import { SheetClose } from "@/components/ui/sheet"; // ✅ Fixed import
+import { cn } from "@/lib/utils";
 
 export function SidebarContent() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "";
   const { setOpenMobile, isMobile, state } = useSidebar();
 
   const handleLinkClick = () => {
@@ -35,20 +35,38 @@ export function SidebarContent() {
     }
   };
 
+  const menuItems = [
+    { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+    { href: "/investments", icon: TrendingUp, label: "Investments" },
+    { href: "/goals", icon: PiggyBank, label: "Savings Goals" },
+    { href: "/forecast", icon: BarChart, label: "Forecast & Tools" },
+    { href: "/credit-card-health", icon: CreditCard, label: "Credit Health Check" },
+  ];
+
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
       <SidebarHeader className="shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Wallet className={`w-8 h-8 text-primary ${state === 'collapsed' && 'w-10 h-10'}`} />
-            <span className={`text-2xl font-bold ${state === 'collapsed' && 'hidden'}`}>
+            <Wallet
+              className={cn(
+                "text-primary",
+                isMobile ? "w-10 h-10" : "w-8 h-8"
+              )}
+            />
+            <span
+              className={cn(
+                "text-2xl font-bold",
+                state === "collapsed" && "hidden"
+              )}
+            >
               FinanceFlow
             </span>
           </div>
           {isMobile && (
             <SheetClose>
-              <X className="h-6 w-6" />
+              <X className="h-7 w-7" />
             </SheetClose>
           )}
         </div>
@@ -57,75 +75,23 @@ export function SidebarContent() {
       {/* Scrollable Menu */}
       <SidebarBody className="flex-1 overflow-y-auto">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton 
-              asChild 
-              isActive={pathname.includes('/dashboard')} 
-              onClick={handleLinkClick} 
-              tooltip="Dashboard"
-            >
-              <Link href="/dashboard">
-                <LayoutDashboard />
-                <span>Dashboard</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton 
-              asChild 
-              isActive={pathname.includes('/investments')} 
-              onClick={handleLinkClick} 
-              tooltip="Investments"
-            >
-              <Link href="/investments">
-                <TrendingUp />
-                <span>Investments</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton 
-              asChild 
-              isActive={pathname.includes('/goals')} 
-              onClick={handleLinkClick} 
-              tooltip="Savings Goals"
-            >
-              <Link href="/goals">
-                <PiggyBank />
-                <span>Savings Goals</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton 
-              asChild 
-              isActive={pathname.includes('/forecast')} 
-              onClick={handleLinkClick} 
-              tooltip="Forecast & Tools"
-            >
-              <Link href="/forecast">
-                <BarChart />
-                <span>Forecast &amp; Tools</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton 
-              asChild 
-              isActive={pathname.includes('/credit-card-health')} 
-              onClick={handleLinkClick} 
-              tooltip="Credit Health Check"
-            >
-              <Link href="/credit-card-health">
-                <CreditCard />
-                <span>Credit Health Check</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith(item.href)}
+                onClick={handleLinkClick}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon
+                    className={isMobile ? "w-6 h-6" : "w-5 h-5"}
+                  />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
         </SidebarMenu>
       </SidebarBody>
 
@@ -133,14 +99,14 @@ export function SidebarContent() {
       <SidebarFooter className="shrink-0 border-t">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton 
-              asChild 
-              isActive={pathname.includes('/settings')} 
-              onClick={handleLinkClick} 
+            <SidebarMenuButton
+              asChild
+              isActive={pathname.startsWith("/settings")}
+              onClick={handleLinkClick}
               tooltip="Settings"
             >
               <Link href="/settings">
-                <Settings />
+                <Settings className={isMobile ? "w-6 h-6" : "w-5 h-5"} />
                 <span>Settings</span>
               </Link>
             </SidebarMenuButton>
@@ -149,7 +115,12 @@ export function SidebarContent() {
       </SidebarFooter>
 
       {/* Theme Toggle (desktop only) */}
-      <div className={`p-2 hidden md:flex ${state === 'collapsed' ? 'justify-center' : ''}`}>
+      <div
+        className={cn(
+          "p-2 hidden md:flex",
+          state === "collapsed" && "justify-center"
+        )}
+      >
         <ThemeToggle />
       </div>
     </div>

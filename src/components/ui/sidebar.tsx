@@ -206,6 +206,7 @@ const Sidebar = React.forwardRef<
             }
             side={side}
           >
+            <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
             {children}
           </SheetContent>
         </Sheet>
@@ -300,7 +301,7 @@ const SidebarInset = React.forwardRef<
     <main
       ref={ref}
       data-sidebar="inset"
-      className={cn("flex-1 overflow-y-auto", className)}
+      className={cn("flex-1", className)}
       {...props}
     />
   )
