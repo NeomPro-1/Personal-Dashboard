@@ -301,7 +301,7 @@ const SidebarInset = React.forwardRef<
     <main
       ref={ref}
       data-sidebar="inset"
-      className={cn("overflow-y-auto", className)}
+      className={cn("", className)}
       {...props}
     />
   )
