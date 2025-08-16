@@ -33,7 +33,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           <Sidebar>
             <SidebarContent />
           </Sidebar>
-          <div className="flex-1 flex flex-col">
+          <div className="flex-1 flex flex-col overflow-hidden">
             <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background px-4 py-2 md:hidden">
               <SidebarTrigger />
               <ThemeToggle />
