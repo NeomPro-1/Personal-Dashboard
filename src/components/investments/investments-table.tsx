@@ -266,7 +266,7 @@ export function InvestmentsTable({ investments, onAddInvestment, onDeleteInvestm
   }
 
   return (
-    <div className="space-y-8 w-full">
+    <>
       {/* Summary Cards */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
         <InvestmentSummaryCard 
@@ -431,6 +431,6 @@ export function InvestmentsTable({ investments, onAddInvestment, onDeleteInvestm
           </Form>
         </CardContent>
       </Card>
-    </div>
+    </>
   );
 }
