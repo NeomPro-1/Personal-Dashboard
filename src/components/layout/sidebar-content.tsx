@@ -58,7 +58,7 @@ export function SidebarContent() {
             <span
               className={cn(
                 "text-2xl font-bold text-sidebar-foreground",
-                state === "collapsed" && "hidden"
+                state === "collapsed" && !isMobile && "hidden"
               )}
             >
               FinanceFlow
