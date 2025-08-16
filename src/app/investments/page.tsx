@@ -32,15 +32,13 @@ export default function InvestmentsPage() {
   
   return (
     <main className="p-4 sm:p-6 lg:p-8 space-y-8 bg-background text-foreground">
-        <>
-          <h1 className="text-3xl font-bold tracking-tight">Investment Tracker</h1>
-          <InvestmentsTable 
-            investments={investments} 
-            onAddInvestment={handleAddInvestment}
-            onDeleteInvestment={handleDeleteInvestment}
-            isMobile={isMobile}
-          />
-        </>
+      <h1 className="text-3xl font-bold tracking-tight">Investment Tracker</h1>
+      <InvestmentsTable 
+        investments={investments} 
+        onAddInvestment={handleAddInvestment}
+        onDeleteInvestment={handleDeleteInvestment}
+        isMobile={isMobile}
+      />
     </main>
   );
 }
