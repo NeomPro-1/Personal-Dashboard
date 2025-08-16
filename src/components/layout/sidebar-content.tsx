@@ -22,7 +22,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "../theme-toggle";
-import { SheetClose } from "@/components/ui/sheet"; // ✅ Fixed import
+import { SheetClose } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 export function SidebarContent() {
@@ -57,7 +57,7 @@ export function SidebarContent() {
             />
             <span
               className={cn(
-                "text-2xl font-bold",
+                "text-2xl font-bold text-sidebar-foreground",
                 state === "collapsed" && "hidden"
               )}
             >
