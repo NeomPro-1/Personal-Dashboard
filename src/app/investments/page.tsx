@@ -30,16 +30,14 @@ export default function InvestmentsPage() {
   }
   
   return (
-    <main className="min-h-screen w-full overflow-x-hidden overflow-y-auto p-4 sm:p-6 lg:p-8">
-      <h1 className="text-3xl font-bold tracking-tight mb-8">Investment Tracker</h1>
-      <div className="w-full">
-        <InvestmentsTable 
-          investments={investments} 
-          onAddInvestment={handleAddInvestment}
-          onDeleteInvestment={handleDeleteInvestment}
-          isMobile={isMobile}
-        />
-      </div>
-    </main>
+    <div className="p-4 sm:p-6 lg:p-8 space-y-8">
+      <h1 className="text-3xl font-bold tracking-tight">Investment Tracker</h1>
+      <InvestmentsTable 
+        investments={investments} 
+        onAddInvestment={handleAddInvestment}
+        onDeleteInvestment={handleDeleteInvestment}
+        isMobile={isMobile}
+      />
+    </div>
   );
 }
