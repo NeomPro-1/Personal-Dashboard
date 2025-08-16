@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'FinanceFlow',
   description: 'Personal finance dashboard to track and manage your money.',
   icons: {
-    icon: '/favicon.ico',
+    icon: '/favicon.png',
   },
 };
 
