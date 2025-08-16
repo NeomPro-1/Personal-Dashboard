@@ -266,7 +266,7 @@ export function InvestmentsTable({ investments, onAddInvestment, onDeleteInvestm
   }
 
   return (
-    <div className="space-y-8">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-8">
       {/* Summary Cards */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
         <InvestmentSummaryCard 
@@ -381,9 +381,6 @@ export function InvestmentsTable({ investments, onAddInvestment, onDeleteInvestm
                     <FormMessage />
                   </FormItem>
                 )} />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
                 {investmentType === 'Stock' && (
                   <FormField control={form.control} name="initialValue" render={({ field }) => (
                     <FormItem>
@@ -426,9 +423,10 @@ export function InvestmentsTable({ investments, onAddInvestment, onDeleteInvestm
                     )} />
                   </>
                 )}
+                 <div className="flex items-end">
+                    <Button type="submit" className="w-full">Add Investment</Button>
+                </div>
               </div>
-
-              <Button type="submit" className="w-full md:w-auto md:max-w-xs">Add Investment</Button>
             </form>
           </Form>
         </CardContent>
