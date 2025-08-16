@@ -266,7 +266,7 @@ export function InvestmentsTable({ investments, onAddInvestment, onDeleteInvestm
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-8">
+    <div className="space-y-8">
       {/* Summary Cards */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
         <InvestmentSummaryCard 
